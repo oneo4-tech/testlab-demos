@@ -1,0 +1,10 @@
+1. It's meant to cut missed appointments by reminding patients shortly beforehand.
+2. Patients with email; anyone preferring SMS or calls, or lacking UK mobile, is left out.
+3. They get no reminder and nobody knows, or one hour's notice; they miss care.
+4. The department name in the email can reveal sensitive care to others.
+5. Nothing is logged yet, so compare no-show rates before and after.
+I do not know:
+How much notice do patients actually need?
+Which department names are safe to put in messages?
+Do patients share phones or inboxes with family?
+Who should follow up when a reminder fails?

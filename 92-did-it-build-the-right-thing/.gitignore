@@ -1,0 +1,6 @@
+# Recorded media stays out of git.
+*.mp4
+*.gif
+*.webm
+__pycache__/
+*.pyc
