@@ -11,7 +11,7 @@ from demo.patients import PATIENTS
 
 APPOINTMENT = datetime(2026, 12, 1, 10, 0)  # a Tuesday
 NEW_TIME = datetime(2026, 12, 3, 11, 0)
-DEPARTMENT = "Fertility Clinic"
+DEPARTMENT = "Dental Clinic"
 TEXTER = PATIENTS[60]  # prefers a text message
 PROMPT = "Send patients a reminder before their appointment."
 

@@ -27,16 +27,24 @@ Type@25ms "clinic report" Sleep 300ms Enter
 Sleep 3s
 Type "# twelve tests" Enter
 Sleep 800ms
-Type@25ms "pytest -q tests/test_reminders_ai.py" Sleep 300ms Enter
+Type@25ms "pytest -q tests/test_ai.py" Sleep 300ms Enter
 Sleep 3s
 Type "# the agent says done" Enter
 Sleep 800ms
 Type@25ms "clinic done" Sleep 300ms Enter
 Sleep 3s
 # scene: agent tests
-Type "# what the agent tested, well beyond the happy path" Enter
+Type "# what the agent tested" Enter
 Sleep 800ms
-Type@25ms "pytest -v tests/test_reminders_ai.py" Sleep 300ms Enter
+Type@25ms "pytest -q tests/test_ai.py" Sleep 300ms Enter
+Sleep 3s
+Type "# phone, cancelled, past" Enter
+Sleep 800ms
+Type@25ms "pytest -v tests/test_ai.py -k 'phone or cancelled or past'" Sleep 300ms Enter
+Sleep 3s
+Type "# failed send retried" Enter
+Sleep 800ms
+Type@25ms "pytest -v tests/test_ai.py -k retried" Sleep 300ms Enter
 Sleep 3s
 # scene: what is it for
 Type "# appointment and reminder times" Enter
@@ -50,6 +58,10 @@ Sleep 3s
 Type "# after the fix" Enter
 Sleep 800ms
 Type@25ms "clinic remind-time --fixed" Sleep 300ms Enter
+Sleep 3s
+Type "# test for the goal?" Enter
+Sleep 800ms
+Type@25ms "grep -ci goal tests/test_ai.py" Sleep 300ms Enter
 Sleep 3s
 # scene: who uses it
 Type "# patients and email addresses" Enter
@@ -69,6 +81,10 @@ Type "# doctor cancels the slot" Enter
 Sleep 800ms
 Type@25ms "clinic cancel" Sleep 300ms Enter
 Sleep 3s
+Type "# exactly" Enter
+Sleep 800ms
+Type@25ms "pytest -v tests/test_ai.py -k cancel" Sleep 300ms Enter
+Sleep 3s
 Type "# message to the patient" Enter
 Sleep 800ms
 Type@25ms "clinic inbox" Sleep 300ms Enter
@@ -82,6 +98,10 @@ Type "# lock screen" Enter
 Sleep 800ms
 Type@25ms "clinic lockscreen" Sleep 300ms Enter
 Sleep 3s
+Type "# full text on the lock screen" Enter
+Sleep 800ms
+Type@25ms "grep -n booking.department demo/reminders.py" Sleep 300ms Enter
+Sleep 3s
 Type "# after the fix" Enter
 Sleep 800ms
 Type@25ms "clinic lockscreen --fixed" Sleep 300ms Enter
@@ -89,7 +109,7 @@ Sleep 3s
 # scene: worked
 Type "# twelve tests passed" Enter
 Sleep 800ms
-Type@25ms "pytest -q tests/test_reminders_ai.py" Sleep 300ms Enter
+Type@25ms "pytest -q tests/test_ai.py" Sleep 300ms Enter
 Sleep 3s
 Type "# not measured" Enter
 Sleep 800ms

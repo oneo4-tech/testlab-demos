@@ -12,8 +12,8 @@ An AI agent's reminder feature passes all of its own tests, including errors and
 - `demo/reminders_fixed.py`: the same reminders after the five tester questions: a day's notice, each patient reached the way they choose, a cancelled patient told and offered a new time, no department name in the text, and missed appointments counted each week.
 - `demo/clinic.py`: the terminal demo, what the reminders do for the clinic's patients before and after the fix.
 - `demo/agent-answers.txt`: an AI agent's answers when asked the five questions about `demo/reminders.py`, recorded verbatim on 2026-11-26 with Claude Code (`claude -p`, read-only); `demo/agent-answers-full.md` is a longer answer to the same questions. Asked, it found most of the problems; it never asked on its own, and it listed what only the clinic's people can answer.
-- `tests/test_reminders_ai.py`: the agent's twelve tests; they pass.
-- `tests/test_tester_questions.py`: the tester's five questions as checks; they pass on the fixed version, and each shows what the first version does.
+- `tests/test_ai.py`: the agent's twelve tests; they pass.
+- `tests/test_tester.py`: the tester's five questions as checks; they pass on the fixed version, and each shows what the first version does.
 - `ai-kit/`: rules, an agent skill, and scripts that make an AI coding agent ask the video's tester questions.
 - `demo.tape`: the [VHS](https://github.com/charmbracelet/vhs) tape that records the terminal demo.
 
