@@ -84,3 +84,9 @@ def test_missed_appointments_are_counted_each_week():
 
 def test_ai_service_cannot_count_missed_appointments():
     assert not hasattr(ai(), "missed_by_week")
+
+
+def test_each_question_has_a_banner(capsys):
+    for number, question in enumerate(clinic.QUESTIONS, 1):
+        clinic.ask(number)
+        assert f"Question {number} of 5: {question}" in capsys.readouterr().out

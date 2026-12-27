@@ -116,6 +116,25 @@ def measure(fixed: bool) -> None:
         print(f"After: week {week}, {missed} of {total} appointments missed")
 
 
+QUESTIONS = [
+    "What is this for?",
+    "Who really uses it?",
+    "What happens to a person when it goes wrong?",
+    "What could harm or embarrass someone?",
+    "How will we know it worked?",
+]
+
+
+def ask(number: int) -> None:
+    """Print the tester question being shown, as a banner at the top of the screen."""
+    text = f" Question {number} of {len(QUESTIONS)}: {QUESTIONS[number - 1]} "
+    cyan, bold, reset = "\033[36m", "\033[1m", "\033[0m"
+    line = "\u2500" * len(text)
+    print(cyan + "\u256d" + line + "\u256e" + reset)
+    print(cyan + "\u2502" + reset + bold + text + reset + cyan + "\u2502" + reset)
+    print(cyan + "\u2570" + line + "\u256f" + reset)
+
+
 COMMANDS = {
     "report": report,
     "done": done,
@@ -130,9 +149,12 @@ COMMANDS = {
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in COMMANDS:
-        print(f"usage: python3 -m demo.clinic {{{','.join(COMMANDS)}}} [--fixed]", file=sys.stderr)
+    if not argv or (argv[0] not in COMMANDS and argv[0] != "ask"):
+        print(f"usage: python3 -m demo.clinic {{ask N,{','.join(COMMANDS)}}} [--fixed]", file=sys.stderr)
         return 2
+    if argv[0] == "ask" and len(argv) == 2 and argv[1] in {"1", "2", "3", "4", "5"}:
+        ask(int(argv[1]))
+        return 0
     if argv[0] == "reach" and "--unreached" in argv:
         reach(False, unreached=True)
     else:

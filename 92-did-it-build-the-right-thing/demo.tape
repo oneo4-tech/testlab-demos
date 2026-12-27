@@ -19,7 +19,7 @@ Set WindowBar Colorful
 Hide
 Type "setopt interactivecomments && alias pytest='uv run -q --with pytest python -m pytest -p no:cacheprovider --tb=no --no-header' && alias clinic='python3 -m demo.clinic' && export PS1='%F{green}testlab%f $ ' && c=1 && zshaddhistory() { [[ $1 == '#'* ]] && c=1 || c=0; } && precmd() { (( c )) || echo; } && clear" Enter
 Show
-Sleep 500ms
+Sleep 300ms
 # scene: done
 Type "# report from the agent" Enter
 Sleep 800ms
@@ -47,6 +47,10 @@ Sleep 800ms
 Type@25ms "pytest -v tests/test_ai.py -k retried" Sleep 300ms Enter
 Sleep 3s
 # scene: what is it for
+Type "# question one" Enter
+Sleep 800ms
+Type@25ms "clinic ask 1" Sleep 300ms Enter
+Sleep 2s
 Type "# appointment and reminder times" Enter
 Sleep 800ms
 Type@25ms "clinic remind-time" Sleep 300ms Enter
@@ -64,6 +68,10 @@ Sleep 800ms
 Type@25ms "grep -ci goal tests/test_ai.py" Sleep 300ms Enter
 Sleep 3s
 # scene: who uses it
+Type "# question two" Enter
+Sleep 800ms
+Type@25ms "clinic ask 2" Sleep 300ms Enter
+Sleep 2s
 Type "# patients and email addresses" Enter
 Sleep 800ms
 Type@25ms "clinic reach" Sleep 300ms Enter
@@ -77,13 +85,13 @@ Sleep 800ms
 Type@25ms "clinic reach --fixed" Sleep 300ms Enter
 Sleep 3s
 # scene: when it goes wrong
+Type "# question three" Enter
+Sleep 800ms
+Type@25ms "clinic ask 3" Sleep 300ms Enter
+Sleep 2s
 Type "# doctor cancels the slot" Enter
 Sleep 800ms
 Type@25ms "clinic cancel" Sleep 300ms Enter
-Sleep 3s
-Type "# exactly" Enter
-Sleep 800ms
-Type@25ms "pytest -v tests/test_ai.py -k cancel" Sleep 300ms Enter
 Sleep 3s
 Type "# message to the patient" Enter
 Sleep 800ms
@@ -94,6 +102,10 @@ Sleep 800ms
 Type@25ms "clinic inbox --fixed" Sleep 300ms Enter
 Sleep 3s
 # scene: harm
+Type "# question four" Enter
+Sleep 800ms
+Type@25ms "clinic ask 4" Sleep 300ms Enter
+Sleep 2s
 Type "# lock screen" Enter
 Sleep 800ms
 Type@25ms "clinic lockscreen" Sleep 300ms Enter
@@ -107,6 +119,10 @@ Sleep 800ms
 Type@25ms "clinic lockscreen --fixed" Sleep 300ms Enter
 Sleep 3s
 # scene: worked
+Type "# question five" Enter
+Sleep 800ms
+Type@25ms "clinic ask 5" Sleep 300ms Enter
+Sleep 2s
 Type "# twelve tests passed" Enter
 Sleep 800ms
 Type@25ms "pytest -q tests/test_ai.py" Sleep 300ms Enter
