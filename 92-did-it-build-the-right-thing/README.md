@@ -67,7 +67,7 @@ The `ai-kit/` folder (https://github.com/oneo4-tech/testlab-demos/tree/main/92-d
 
 ## Video
 
-- Video: not published yet
+- Video: https://www.youtube.com/watch?v=v6ovrB3By-8
 - Channel: [OneO4TestLab](https://www.youtube.com/@OneO4TestLab)
 - This folder: https://github.com/oneo4-tech/testlab-demos/tree/main/92-did-it-build-the-right-thing
 
