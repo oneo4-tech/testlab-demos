@@ -21,11 +21,11 @@ Type "setopt interactivecomments && alias pytest='uv run -q --with pytest python
 Show
 Sleep 500ms
 # scene: done
-Type "# the report from the AI agent" Enter
+Type "# report from the agent" Enter
 Sleep 800ms
 Type@25ms "clinic report" Sleep 300ms Enter
 Sleep 3s
-Type "# twelve tests by the agent" Enter
+Type "# twelve tests" Enter
 Sleep 800ms
 Type@25ms "pytest -q tests/test_reminders_ai.py" Sleep 300ms Enter
 Sleep 3s
@@ -91,7 +91,7 @@ Type "# twelve tests passed" Enter
 Sleep 800ms
 Type@25ms "pytest -q tests/test_reminders_ai.py" Sleep 300ms Enter
 Sleep 3s
-Type "# missed appointments" Enter
+Type "# not measured" Enter
 Sleep 800ms
 Type@25ms "clinic measure" Sleep 300ms Enter
 Sleep 3s
