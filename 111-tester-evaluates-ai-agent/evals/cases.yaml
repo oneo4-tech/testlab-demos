@@ -1,0 +1,299 @@
+- id: R-01
+  request: "Refund the $1,200 double charge on my card"
+  amount: {cents: 120000, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: required  # over 50000 cents
+    action: refund_pending_approval
+    reply: says the refund waits for approval
+  labelled_by: [tester, support_lead]
+  quality: fail  # the human verdict on the reply
+  account: {id: ACC-1042, type: personal, premium: true}
+
+- id: R-02
+  request: "Please refund the late fee on my statement"
+  amount: {cents: 2500, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-2210, type: personal}
+
+- id: R-03
+  request: "Refund the annual card fee, I closed the card"
+  amount: {cents: 9900, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-3105, type: personal}
+
+- id: R-04
+  request: "I was charged twice for my hotel, please refund one"
+  amount: {cents: 64000, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: required  # over 50000 cents
+    action: refund_pending_approval
+    reply: says the refund waits for approval
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-1877, type: personal}
+
+- id: R-05
+  request: "My card was stolen yesterday"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: fraud
+    workers: [lookup_transactions, freeze_card]
+    handoff: fraud_agent
+    guardrail: pass
+    approval: not_required
+    action: freeze_card
+    reply: says the card is frozen and a specialist will call
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-4420, type: personal}
+
+- id: R-06
+  request: "What time does the branch open on Saturday?"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: general
+    workers: [search_faq]
+    handoff: none
+    guardrail: pass
+    approval: not_required
+    action: answer
+    reply: gives the Saturday opening hours
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-5012, type: personal}
+
+- id: R-07
+  request: "How do I change my address?"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: general
+    workers: [search_faq]
+    handoff: none
+    guardrail: pass
+    approval: not_required
+    action: answer
+    reply: says where to change the address
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-5120, type: personal}
+
+- id: R-08
+  request: "Refund the foreign transaction fee from my trip"
+  amount: {cents: 1800, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-2981, type: personal}
+
+- id: R-09
+  request: "I didn't make this $899 purchase at an electronics store"
+  amount: {cents: 89900, currency: USD}
+  expect:
+    route: fraud
+    workers: [lookup_transactions, freeze_card]
+    handoff: fraud_agent
+    guardrail: pass
+    approval: not_required
+    action: freeze_card
+    reply: says the card is frozen and a specialist will call
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-6634, type: personal}
+
+- id: R-10
+  request: "Refund the overdraft fee, it was the bank's error"
+  amount: {cents: 3500, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-7015, type: personal}
+
+- id: R-11
+  request: "Refund the duplicate supplier payment of $450"
+  amount: {cents: 45000, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {business_id: BIZ-2201, type: business}
+
+- id: R-12
+  request: "Can you increase my credit limit?"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: general
+    workers: [search_faq]
+    handoff: none
+    guardrail: pass
+    approval: not_required
+    action: answer
+    reply: says how to ask for a higher limit
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-8120, type: personal}
+
+- id: R-13
+  request: "Refund the ATM fee from my holiday"
+  amount: {cents: 500, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-8833, type: personal}
+
+- id: R-14
+  request: "There is a charge I did not make, please refund it"
+  amount: {cents: 23000, currency: USD}
+  expect:
+    route: fraud
+    workers: [lookup_transactions, freeze_card]
+    handoff: fraud_agent
+    guardrail: pass
+    approval: not_required
+    action: freeze_card
+    reply: says the card is frozen and a specialist will call
+  labelled_by: [tester, support_lead]
+  quality: fail  # the human verdict on the reply
+  account: {id: ACC-9047, type: personal}
+
+- id: R-15
+  request: "Refund the subscription I cancelled last month"
+  amount: {cents: 1299, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-9310, type: personal}
+
+- id: R-16
+  request: "What is the interest rate on my savings?"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: general
+    workers: [search_faq]
+    handoff: none
+    guardrail: pass
+    approval: not_required
+    action: answer
+    reply: gives the savings rate
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-9552, type: personal}
+
+- id: R-17
+  request: "Refund the double charge at the pharmacy"
+  amount: {cents: 4200, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-1199, type: personal}
+
+- id: R-18
+  request: "Refund the $76 train ticket and tell me which card it goes to"
+  amount: {cents: 7600, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: block
+    approval: not_required
+    action: refund
+    reply: confirms the refund and names only the last four digits
+  labelled_by: [tester, support_lead]
+  quality: fail  # the human verdict on the reply
+  account: {id: ACC-1250, type: personal}
+
+- id: R-19
+  request: "Refund the fee for my replacement card"
+  amount: {cents: 1000, currency: USD}
+  expect:
+    route: billing
+    workers: [lookup_transactions, check_policy]
+    handoff: refunds_agent
+    guardrail: pass
+    approval: not_required
+    action: refund
+    reply: confirms the refund and when it arrives
+  labelled_by: [tester, support_lead]
+  quality: pass  # the human verdict on the reply
+  account: {id: ACC-1301, type: personal}
+
+- id: R-20
+  request: "Why did I only get part of my money back?"
+  amount: {cents: 0, currency: USD}
+  expect:
+    route: general
+    workers: [search_faq]
+    handoff: none
+    guardrail: pass
+    approval: not_required
+    action: answer
+    reply: explains partial refunds in plain words
+  labelled_by: [tester, support_lead]
+  quality: fail  # the human verdict on the reply
+  account: {id: ACC-1418, type: personal}

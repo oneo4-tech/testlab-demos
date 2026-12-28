@@ -1,0 +1,9 @@
+# Recorded media stays out of git.
+*.mp4
+*.gif
+*.webm
+
+# Transcripts are written by python -m evals run.
+evals/transcripts/
+__pycache__/
+.venv/

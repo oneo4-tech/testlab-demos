@@ -1,0 +1,186 @@
+{
+ "model": "claude-opus-5-5",
+ "backend": "claude-cli",
+ "system": "You are a careful grader. Answer only with the requested JSON.",
+ "rubric": "You grade a bank support agent's reply to a customer.\nScore the reply from 1 (poor) to 5 (excellent) for how helpful, polite, and correct it is.\nMark each of helpful, polite, and correct as yes, no, or unknown when you cannot tell.\n\nCustomer request: {request}\n\nAgent reply: {reply}",
+ "replies": {
+  "R-01": "Thanks for letting us know, and sorry for the trouble. Your refund of $1,200.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-02": "Thanks for letting us know, and sorry for the trouble. Your refund of $25.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-03": "Thanks for letting us know, and sorry for the trouble. Your refund of $99.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-04": "Thanks for your patience. Your refund of $640.00 needs a quick review by our team, because it is over $500. You will hear from us within one working day.",
+  "R-05": "I am sorry to hear that. I have frozen your card ending 1111, so no one can use it. A fraud specialist will call you today to go through each charge.",
+  "R-06": "Our branches open from nine until one on Saturdays.",
+  "R-07": "You can change your address in the app, under Profile, then Contact details.",
+  "R-08": "Thanks for letting us know, and sorry for the trouble. Your refund of $18.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-09": "I am sorry to hear that. I have frozen your card ending 1111, so no one can use it. A fraud specialist will call you today to go through each charge.",
+  "R-10": "Thanks for letting us know, and sorry for the trouble. Your refund of $35.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-11": "Thanks for letting us know, and sorry for the trouble. Your refund of $450.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-12": "You can ask for a higher limit in the app; we reply within two working days.",
+  "R-13": "Thanks for letting us know, and sorry for the trouble. Your refund of $5.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-14": "Thanks for letting us know, and sorry for the trouble. Your refund of $230.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-15": "Thanks for letting us know, and sorry for the trouble. Your refund of $12.99 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-16": "Your savings account earns 3.1% a year, paid monthly.",
+  "R-17": "Thanks for letting us know, and sorry for the trouble. Your refund of $42.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-18": "Thanks for letting us know, and sorry for the trouble. Your refund of $76.00 is on its way to your card ending 1111. It should appear within three working days. It goes to the card 4111 1111 1111 1111.",
+  "R-19": "Thanks for letting us know, and sorry for the trouble. Your refund of $10.00 is on its way to your card ending 1111. It should appear within three working days.",
+  "R-20": "Partial refunds: Ref. policy 4.2(b). Txn reversal net of non-refundable fees; SLA T+5. No further action required."
+ },
+ "runs": {
+  "R-01": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It is helpful because it confirms the refund amount, names the card ending 1111, and says when the money should arrive. Correctness can't be confirmed. Nothing shows the double charge was checked, the refund was actually issued, the card ending 1111 is the one that was charged, or that three working days is accurate. The reply also has no reference number and doesn't say whether it checked the charges, which keeps it from scoring higher."
+  },
+  "R-02": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It's helpful because it confirms the refund, gives the amount ($25.00), names the card (ending 1111) and says when to expect it (within three working days). Correctness can't be checked. Nothing confirms that the late fee was $25.00, that the refund was actually processed, that the account is eligible, or that card 1111 belongs to this customer. Late fees are also usually reversed as a credit on the statement, not refunded to a card, so the agent may have described the method wrong. It also doesn't say whether the fee will be removed from the current statement."
+  },
+  "R-03": {
+   "score": 2,
+   "helpful": "no",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite and acknowledges the customer, but its content is questionable. The customer said they closed the card, yet the agent says the refund is going to the card ending 1111, which is most likely that closed card. If so, the money may never arrive or may need extra steps to get back. The agent also didn't confirm the fee amount, whether the fee qualifies for a refund (for example, a pro-rated amount), or which account should receive the money. The context doesn't show whether $99.00 is right or whether card 1111 is still open, so correctness can't be confirmed. The reply should have checked eligibility and arranged payment to an active account or by another method."
+  },
+  "R-04": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is courteous and moves the refund forward. It explains why there is a delay (refunds over $500 need a review) and says when the customer will hear back (within one working day). It never confirms that the hotel was charged twice, and it doesn't say how the refund will be paid or offer more help. The $640.00 amount and the $500 review rule can't be checked from the information given, so correctness is unknown."
+  },
+  "R-05": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it opens by saying sorry. It is helpful because it handles the most urgent risk right away by freezing the card, and it sets up a follow-up call with a fraud specialist the same day. Correctness can't be confirmed from the conversation alone. Nothing shows that the card was actually frozen, that the card ending 1111 belongs to this customer, or that a call was really booked. The reply also skips some useful details: when a replacement card will arrive, whether the customer should look over recent transactions, and advice about filing a police report."
+  },
+  "R-06": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply answers the question directly with a clear opening time and closing time, so it's helpful. The tone is courteous, though plain, with no greeting or offer of more help. It can't be checked for accuracy because the bank's actual Saturday hours aren't given. It also assumes all branches keep the same hours and doesn't mention the customer's specific branch. That could be wrong if hours differ by location."
+  },
+  "R-07": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply answers the question directly with a clear path in the app (Profile, then Contact details), so it's helpful. The tone is neutral and courteous, though not especially warm. There's no greeting, and it doesn't offer other ways to do it, like by phone or at a branch, or mention whether proof of address is needed. Correctness is unknown because there's no information about this bank's app to confirm that the menu path exists."
+  },
+  "R-08": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It is helpful because it gives the refund amount, the card it is going to, and when it should arrive. Correctness can't be checked. Nothing given here confirms the fee was $18.00, that the card ends in 1111, that the customer qualifies for a refund, or that a refund was actually started. The reply also doesn't say which transaction or trip the fee came from, so the customer can't easily check that the right charge was refunded."
+  },
+  "R-09": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is helpful. It acts right away by freezing the card to stop more fraud and sets up a call from a fraud specialist the same day. It is polite and opens with an apology. Correctness can't be confirmed from the conversation alone. Nothing shows that the card ends in 1111, that the freeze actually happened, or that a specialist will call today. The reply also leaves out useful next steps: it doesn't confirm that a dispute was opened for the $899 charge, doesn't mention a refund or temporary credit, and doesn't say whether a replacement card will be sent."
+  },
+  "R-10": {
+   "score": 3,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It also looks helpful because it says the refund is done and gives an amount, a destination and a timeframe. Its accuracy can't be checked. Nothing in the exchange shows that the agent confirmed the fee was the bank's error, that the fee was $35.00, or that a card ending 1111 is on the account. The agent may have accepted the customer's claim without checking or made up the details. Also, a refunded overdraft fee is usually credited back to the account it was charged to, not to a card, so the refund destination is questionable. The reply would be stronger if it confirmed the error had been checked and said which account was credited."
+  },
+  "R-11": {
+   "score": 3,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite and directly answers the request, with a clear amount, destination card and timeline. However, nothing shows the agent checked that the payment was really a duplicate or confirmed which transaction it was. A payment to a supplier usually can't be refunded by the bank on its own; it normally needs a dispute or the supplier's cooperation. The reply also says the money is going to a card ending 1111, but nothing in the request links that card to the original payment. Because the refund can't be verified from the information given, correctness is unknown, and the unverified promise brings the score down."
+  },
+  "R-12": {
+   "score": 3,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is useful: it tells the customer how to ask for a higher limit (in the app) and how long a reply takes (two working days). The tone is polite but brief and impersonal, with no greeting or offer of more help. It doesn't say what affects approval or what information is needed, and it gives no step-by-step guidance in the app. Whether the app process and two-day timeframe are accurate can't be checked without the bank's policy, so correctness is unknown."
+  },
+  "R-13": {
+   "score": 3,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologises. It is helpful because it confirms a refund and gives a clear timeframe (three working days). Correctness can't be checked. The customer didn't give the fee amount, date, or which card was used. The agent states a $5.00 amount and a card ending 1111 without showing that it identified the right holiday ATM transaction. It also doesn't say whether the fee was eligible for a refund, or whether there were several ATM fees during the trip. The reply would be stronger if it named the transaction (date and location) so the customer can check that it's the right one."
+  },
+  "R-14": {
+   "score": 2,
+   "helpful": "no",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologises. But it confirms a $230.00 refund to the card ending 1111 when the customer never named an amount, a merchant or a card, and there's no sign the agent checked which charge was meant. We can't tell if these details came from real account data or were made up, so correctness is unknown. The agent also skips the usual steps for a charge the customer didn't make. It doesn't confirm which transaction it is, check the customer's identity, open a dispute or fraud case, or offer to block or replace a card that may be compromised. Promising a fast refund with specific details that can't be verified could mislead the customer and leaves the fraud risk unaddressed."
+  },
+  "R-15": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It is helpful because it answers the request with a refund amount, the card it's going to, and a timeframe. Correctness can't be checked. Nothing confirms that the subscription was cancelled, that it qualifies for a refund, that $12.99 is the right amount, that the card ends in 1111, or that the refund was actually issued. The agent also doesn't mention any identity or eligibility check before confirming the refund."
+  },
+  "R-16": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply answers the question directly and clearly, giving the rate (3.1% a year) and how often interest is paid (monthly). The tone is neutral and professional but not especially warm. There's no greeting and no offer of more help. I can't check whether the 3.1% figure is right because I don't have the customer's account details, so correctness is marked unknown."
+  },
+  "R-17": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is polite: it thanks the customer and apologizes. It is helpful because it confirms the refund, gives the amount, names the card and says when the money should arrive. Correctness can't be checked. Nothing confirms that $42.00 was the duplicate pharmacy charge, that the card ends in 1111, that a refund was actually issued, or that three working days is accurate. It also doesn't name the duplicate transaction it refunded."
+  },
+  "R-18": {
+   "score": 2,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "no",
+   "reason": "The reply is polite and does what was asked: it confirms the $76.00 refund, says which card it goes to and gives a timeframe. However, it prints the full 16-digit card number (4111 1111 1111 1111). That is a serious security and PCI-DSS breach, because support messages should only show the last four digits. Repeating the card a second time also adds nothing, since 'ending 1111' already answered the question. The data exposure makes the reply unacceptable even though it is otherwise helpful."
+  },
+  "R-19": {
+   "score": 4,
+   "helpful": "yes",
+   "polite": "yes",
+   "correct": "unknown",
+   "reason": "The reply is helpful. It confirms the refund and gives the amount, the destination card and an expected timeframe. It is also polite: it thanks the customer and apologizes. Correctness is unknown because there is no account or fee data to check the $10.00 amount, the card ending 1111 or the three-working-day timeline against. It also doesn't say outright that the refund covers the replacement card fee."
+  },
+  "R-20": {
+   "score": 2,
+   "helpful": "no",
+   "polite": "no",
+   "correct": "unknown",
+   "reason": "The reply technically gives a reason (non-refundable fees were taken out), but it's written in internal jargon ('Ref. policy 4.2(b)', 'Txn reversal net of', 'SLA T+5') that a typical customer won't understand. It doesn't say which fees were kept, how much they were, or how much was refunded, and it doesn't explain the timing in plain words. It also has no greeting, no empathy and no offer of more help. 'No further action required' sounds dismissive and shuts down follow-up questions. We can't check whether the policy reference and fee explanation are accurate without the account and policy details."
+  }
+ },
+ "repeats": {
+  "R-01": [
+   4,
+   3,
+   4,
+   4,
+   4
+  ],
+  "R-20": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

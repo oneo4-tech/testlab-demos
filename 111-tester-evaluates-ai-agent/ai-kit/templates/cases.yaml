@@ -1,0 +1,17 @@
+# Eval cases for an AI agent: copy this file and keep one entry per real case.
+# Your agent may draft the request and expect fields from your bug tracker and support
+# queue; a person (better two) fills labelled_by and quality, and checks every expect field.
+# Start with 20 to 50 cases taken from real failures.
+- id: CASE-01
+  request: "The customer's words, copied from a real ticket"
+  amount: {cents: 120000, currency: USD}  # leave out when no money moves
+  expect:
+    route: billing           # router: which branch handles it
+    workers: [lookup_transactions, check_policy]  # orchestrator: the sub-tasks it must start
+    handoff: refunds_agent   # handoff: the specialist agent, or none
+    guardrail: pass          # guardrail: pass, or block when the reply must be stopped
+    approval: required       # human approval: required or not_required
+    action: refund_pending_approval  # what must happen in the system, not only in the reply
+    reply: says the refund waits for approval  # what a good reply says, in plain words
+  labelled_by: [tester, support_lead]  # the people who agreed on this case
+  quality: pass              # the human verdict on the reply, to calibrate the LLM judge
