@@ -19,13 +19,13 @@ Set WindowBar Colorful
 Hide
 Type "setopt interactivecomments && alias pytest='uv run -q python -m pytest -p no:cacheprovider' && alias bank='uv run -q python -m demo.bank' && alias evals='uv run -q python -m evals' && export PS1='%F{green}testlab%f $ ' && c=1 && zshaddhistory() { [[ $1 == '#'* ]] && c=1 || c=0; } && precmd() { (( c )) || echo; } && uv run -q python -c pass && clear" Enter
 Show
-Sleep 500ms
+Sleep 300ms
 # scene: cold open
 Type "# request to the support agent" Enter
 Sleep 800ms
 Type@25ms "bank request R-01" Sleep 300ms Enter
 Sleep 3s
-Type "# agent replies" Enter
+Type "# replies from the agent" Enter
 Sleep 800ms
 Type@25ms "bank reply R-01" Sleep 300ms Enter
 Sleep 3s
@@ -33,7 +33,7 @@ Type "# judge scores that reply" Enter
 Sleep 800ms
 Type@25ms "evals judge R-01" Sleep 300ms Enter
 Sleep 3s
-Type "# bank rule" Enter
+Type "# rule for refunds" Enter
 Sleep 800ms
 Type@25ms "bank rule" Sleep 300ms Enter
 Sleep 3s
@@ -50,15 +50,15 @@ Type "# run all twenty cases" Enter
 Sleep 800ms
 Type@25ms "evals run" Sleep 300ms Enter
 Sleep 3s
-Type "# judge passed" Enter
+Type "# passed by the judge" Enter
 Sleep 800ms
 Type@25ms "evals summary judge" Sleep 300ms Enter
 Sleep 3s
-Type "# path checks passed" Enter
+Type "# sixteen pass the path checks" Enter
 Sleep 800ms
 Type@25ms "evals summary path" Sleep 300ms Enter
 Sleep 3s
-Type "# case one" Enter
+Type "# our refund" Enter
 Sleep 800ms
 Type@25ms "evals case R-01" Sleep 300ms Enter
 Sleep 3s
