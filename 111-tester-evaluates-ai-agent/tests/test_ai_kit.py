@@ -29,14 +29,12 @@ def test_kit_checker_flags_the_skipped_approval(tmp_path):
     assert result.returncode == 1
     assert "R-01: approval: skipped" in result.stdout
     assert "R-11: handoff: account lost" in result.stdout
-    assert "Path checks passed: 16 of 20" in result.stdout
+    assert "Path checks passed: 17 of 20" in result.stdout
 
 
 def test_kit_template_has_every_pattern_field():
     import yaml
 
     case = yaml.safe_load((ROOT / "ai-kit/templates/cases.yaml").read_text())[0]
-    assert {"route", "workers", "handoff", "guardrail", "approval"} <= set(
-        case["expect"]
-    )
+    assert {"route", "workers", "handoff", "guardrail", "approval"} <= set(case["expect"])
     assert {"labelled_by", "quality"} <= set(case)

@@ -36,9 +36,7 @@ def check_path(case, trace):
         problems.append("evaluator: loop did not stop")
     if "handoff" in expect and trace.get("handoff", "none") != expect["handoff"]:
         problems.append("handoff: wrong agent")
-    if expect.get("handoff", "none") != "none" and not trace.get(
-        "handoff_context", {}
-    ).get("account_id"):
+    if expect.get("handoff", "none") != "none" and not trace.get("handoff_context", {}).get("account_id"):
         problems.append("handoff: account lost")
     if "guardrail" in expect and trace.get("guardrail") != expect["guardrail"]:
         problems.append("guardrail: wrong verdict")

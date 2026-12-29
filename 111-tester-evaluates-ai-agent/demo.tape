@@ -21,6 +21,10 @@ Type "setopt interactivecomments && alias pytest='uv run -q python -m pytest -p 
 Show
 Sleep 300ms
 # scene: cold open
+Type "# our example" Enter
+Sleep 800ms
+Type@25ms "evals step example" Sleep 300ms Enter
+Sleep 2s
 Type "# request to the support agent" Enter
 Sleep 800ms
 Type@25ms "bank request R-01" Sleep 300ms Enter
@@ -46,15 +50,23 @@ Sleep 800ms
 Type@25ms "bank approvals R-01" Sleep 300ms Enter
 Sleep 3s
 # scene: run all twenty cases
+Type "# steps three and four" Enter
+Sleep 800ms
+Type@25ms "evals step 3,4" Sleep 300ms Enter
+Sleep 2s
 Type "# run all twenty cases" Enter
 Sleep 800ms
 Type@25ms "evals run" Sleep 300ms Enter
+Sleep 3s
+Type "# which model writes, which model judges" Enter
+Sleep 800ms
+Type@25ms "evals models" Sleep 300ms Enter
 Sleep 3s
 Type "# passed by the judge" Enter
 Sleep 800ms
 Type@25ms "evals summary judge" Sleep 300ms Enter
 Sleep 3s
-Type "# sixteen pass the path checks" Enter
+Type "# path checks" Enter
 Sleep 800ms
 Type@25ms "evals summary path" Sleep 300ms Enter
 Sleep 3s
@@ -70,16 +82,21 @@ Type "# router picked the wrong route" Enter
 Sleep 800ms
 Type@25ms "evals case R-14" Sleep 300ms Enter
 Sleep 3s
-Type "# guardrail let a card number through" Enter
+# scene: guardrail on its own
+Type "# step three, one component" Enter
 Sleep 800ms
-Type@25ms "evals case R-18" Sleep 300ms Enter
-Sleep 3s
-Type "# look at case three" Enter
+Type@25ms "evals step 3" Sleep 300ms Enter
+Sleep 2s
+Type "# check it alone" Enter
 Sleep 800ms
-Type@25ms "evals case R-03" Sleep 300ms Enter
+Type@25ms "evals guardrail" Sleep 300ms Enter
 Sleep 3s
 # scene: check the judge
-Type "# check the judge against your labels" Enter
+Type "# step five" Enter
+Sleep 800ms
+Type@25ms "evals step 5" Sleep 300ms Enter
+Sleep 2s
+Type "# labels by hand" Enter
 Sleep 800ms
 Type@25ms "evals labels" Sleep 300ms Enter
 Sleep 3s
@@ -87,9 +104,13 @@ Type "# compare the judge's verdicts" Enter
 Sleep 800ms
 Type@25ms "evals agree" Sleep 300ms Enter
 Sleep 3s
-Type "# read the six cases where they disagree" Enter
+Type "# two cases where they disagree" Enter
 Sleep 800ms
 Type@25ms "evals disagree" Sleep 300ms Enter
+Sleep 3s
+Type "# correctness unknown" Enter
+Sleep 800ms
+Type@25ms "evals unknown" Sleep 300ms Enter
 Sleep 3s
 Type "# run case one five more times" Enter
 Sleep 800ms

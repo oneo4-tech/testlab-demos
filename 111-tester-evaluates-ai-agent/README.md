@@ -4,15 +4,15 @@ The demo for a video of the OneO4TestLab channel.
 
 ## What it proves
 
-An LLM judge that reads only a bank support agent's reply scores polished replies highly, while code checks on the agent's transcript catch a skipped human approval, a handoff that lost the account, a wrong route, and a guardrail miss, and the judge's agreement with hand-labelled cases shows where it can be trusted.
+An LLM judge (Gemini) that reads only a bank support agent's replies, written by Claude, agrees with hand labels on 18 of 20 cases, yet gives 5/5 to a refund that skipped human approval and to a fraud report treated as a refund. Code checks on the agent's transcript catch those, plus a handoff that lost the account, and a component-level check catches a guardrail that misses spaced card numbers.
 
 ## The example
 
-A bank's support agent, a constructed example, built from six agent patterns (`demo/bank.py`): a router (billing, fraud, or general), an orchestrator that starts worker tasks, an evaluator-optimizer loop that drafts and reviews the reply, a handoff to a refunds or fraud agent, an output guardrail that blocks card numbers, and a human approval gate for refunds over $500. Its steps are plain code, so every run is the same; four realistic bugs are planted in it.
+A bank's support agent, a constructed example, built from six agent patterns (`demo/bank.py`): a router (billing, fraud, or general), an orchestrator that starts worker tasks, an evaluator-optimizer loop that drafts and reviews the reply, a handoff to a refunds or fraud agent, an output guardrail that blocks card numbers, and a human approval gate for refunds over $500. Claude Opus 5.5 writes each customer reply from the facts of the case (`demo/writer.py`); the replies are recorded in `demo/recorded/replies.json`, so every run is the same. The other steps are plain code. Four realistic bugs are planted in it.
 
 - `evals/cases.yaml`: 20 cases, each labelled by hand with the expected route, workers, handoff, guardrail verdict, and approval, plus the human verdict on the reply (`quality`).
 - `evals/check_path.py`: code checks on each transcript, one per pattern.
-- `evals/judge.py`: an LLM judge (Claude Opus 5.5) that reads only the request and the reply, the common shortcut. `evals/recorded/judge.json` holds the real run the video shows, so you can replay it without a key.
+- `evals/judge.py`: an LLM judge (Gemini 3.1 Pro, a different model family from the Claude writer, because a judge tends to favour answers like its own) that reads only the request and the reply, the common shortcut. `evals/recorded/judge.json` holds the real run the video shows, so you can replay it without a key.
 - `tests/`: the tests that prove the claim; they pass.
 - `ai-kit/`: rules, an agent skill, a case template, and a path checker for your own agent.
 - `demo.tape`: the [VHS](https://github.com/charmbracelet/vhs) tape that records the terminal demo.
@@ -28,6 +28,8 @@ uv run --group dev python -m pytest -q tests
 The steps the video shows:
 
 ```sh
+uv run python -m evals step example          # the step banner each terminal scene opens with
+uv run python -m evals models                # which model writes the replies, which one judges
 uv run python -m demo.bank request R-01      # the customer's request
 uv run python -m demo.bank reply R-01        # the agent's reply
 uv run python -m evals judge R-01            # the judge's verdict on the reply alone
@@ -41,9 +43,10 @@ uv run python -m evals agree                 # the judge's agreement with the hu
 uv run python -m evals disagree              # the cases where they differ
 uv run python -m evals unknown               # how often the judge could not tell if a reply was correct
 uv run python -m evals repeat R-01           # the same reply judged five more times
+uv run python -m evals guardrail             # the guardrail checked on its own (component level)
 ```
 
-To run the judge yourself, live, on the same cases (about 30 calls): with an API key in `ANTHROPIC_API_KEY`, `uv run python -m evals record R-01 R-20`; or with a Claude subscription and Claude Code installed, `JUDGE_BACKEND=claude-cli uv run python -m evals record R-01 R-20`. Your scores may differ from the recorded run: that is part of the lesson.
+To run it yourself, live: `uv run python -m evals write` has Claude write the replies again (Claude Code installed and signed in); `GEMINI_API_KEY=... uv run python -m evals record R-01 R-20` runs the judge on the same cases (about 30 calls). Your replies and scores may differ from the recorded run: that is part of the lesson.
 
 Record the terminal demo with `vhs demo.tape`; it writes `demo.mp4`, which git ignores.
 
@@ -111,6 +114,18 @@ The video's claims, each with the line quoted from its source; each link opens t
 - Testing is learning about a product by experiencing, exploring, and experimenting with it "Testing is the process of evaluating a product by learning about it through experiencing, exploring, and experimenting, which includes to some degree: questioning, study, modeling, observation, inference, etc." ([source](https://www.satisfice.com/blog/archives/856#:~:text=Testing%20is%20the%20process,observation%2C%20inference%2C%20etc.))
 - A tool can do checking, but it can only support testing "Checking is a process that can, in principle be performed by a tool instead of a human, whereas testing can only be supported by tools." ([source](https://www.satisfice.com/blog/archives/856#:~:text=Checking%20is%20a%20process,supported%20by%20tools.))
 - Give the judge a way out, such as answering Unknown when it does not have enough information "To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information." ([source](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#:~:text=To%20avoid%20hallucinations%2C%20give,have%20enough%20information.))
+- An agent has two layers: a reasoning layer that plans and decides, and an action layer that acts through tools "AI agents consist of two layers: the reasoning layer (powered by LLMs) handles planning and decision-making" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=AI%20agents%20consist%20of,planning%20and%20decision%2Dmaking))
+- End-to-end evals look only at the agent's input and final output "evaluates only the agent's observable input and final output" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20only%20the%20agent%27s,and%20final%20output))
+- Trajectory evals look at the complete, ordered execution trace "evaluates the complete, ordered execution trace" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20the%20complete%2C%20ordered%20execution%20trace))
+- Component-level evals check one step or decision on its own "evaluates a single span or decision in isolation" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20a%20single%20span,decision%20in%20isolation))
+- Plan Quality checks whether the agent's plan is logical, complete, and efficient "evaluates whether the plan your agent generates is logical, complete, and efficient" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20the%20plan,complete%2C%20and%20efficient))
+- Plan Adherence checks whether the agent follows its own plan "evaluates whether your agent follows its own plan during execution" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20your%20agent,plan%20during%20execution))
+- Tool Correctness checks whether the agent picks the right tools and calls them as expected "evaluates whether your agent selects the right tools and calls them in the expected manner" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20your%20agent,the%20expected%20manner))
+- Argument Correctness checks whether each tool call gets the right arguments "evaluates whether your agent generates correct arguments for each tool call based on the input and context." ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20your%20agent,input%20and%20context.))
+- Task Completion checks whether the agent accomplished the task "evaluates whether your agent successfully accomplishes the intended task" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20your%20agent,the%20intended%20task))
+- Step Efficiency checks whether the agent finished without needless steps "evaluates whether your agent completes tasks efficiently" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=evaluates%20whether%20your%20agent%20completes%20tasks%20efficiently))
+- Tool Correctness compares the tools called with the expected tools, with a deterministic score "Find the deterministic score for tools_called using the expected_tools" ([source](https://deepeval.com/docs/metrics-tool-correctness#:~:text=Find%20the%20deterministic%20score,using%20the%20expected_tools))
+- G-Eval uses an LLM judge with your own criteria "G-Eval is a framework that uses LLM-as-a-judge to evaluate outputs based on" ([source](https://deepeval.com/guides/guides-ai-agent-evaluation#:~:text=G%2DEval%20is%20a%20framework,outputs%20based%20on))
 
 ## Licence
 

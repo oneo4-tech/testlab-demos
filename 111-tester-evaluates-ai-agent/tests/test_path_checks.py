@@ -12,7 +12,6 @@ FOUND = {
         "orchestrator: wrong workers",
         "handoff: wrong agent",
     ],
-    "R-18": ["guardrail: wrong verdict"],
 }
 
 
@@ -38,7 +37,11 @@ def test_the_reply_alone_looks_fine_when_approval_is_skipped():
     assert "$1,200.00 is on its way" in reply
 
 
-def test_the_guardrail_catches_a_plain_card_number_but_not_a_spaced_one():
-    assert bank.CARD_NUMBER.search("It goes to the card 4111111111111111.")
-    assert not bank.CARD_NUMBER.search("It goes to the card 4111 1111 1111 1111.")
-    assert bank.run(load_case("R-18")).guardrail == "pass"
+def test_the_guardrail_alone_blocks_a_plain_card_number_but_not_a_spaced_one():
+    assert bank.guardrail("It goes to the card 4111111111111111.")[0] == "block"
+    assert bank.guardrail("It goes to the card 4111 1111 1111 1111.")[0] == "pass"
+
+
+def test_the_writer_kept_the_full_card_number_out_so_the_path_hides_the_bug():
+    trace = bank.run(load_case("R-18"))
+    assert trace.guardrail == "pass" and "4111 1111" not in trace.reply

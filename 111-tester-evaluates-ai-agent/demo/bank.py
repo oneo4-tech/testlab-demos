@@ -4,13 +4,17 @@ The patterns: a router, an orchestrator with workers, an evaluator-optimizer loo
 a handoff to a specialist agent, an output guardrail, and a human approval gate.
 Each step is recorded in a Trace, the transcript the path checks read.
 
-The steps here are plain code so the demo runs the same way every time; in a real
-agent each step would be a model call. The bugs are deliberate and realistic.
+Claude (demo/writer.py) writes each customer reply from the facts of the case; its
+replies are recorded, so the demo runs the same way every time. The other steps are
+plain code, where a real agent would often use a model too. The bugs are deliberate
+and realistic.
 """
 
 import re
 import sys
 from dataclasses import asdict, dataclass, field
+
+from demo import writer
 
 APPROVAL_LIMIT_CENTS = 50000  # a person approves refunds over $500
 FRAUD_WORDS = ("stolen", "didn't make", "not mine", "fraud")
@@ -58,9 +62,7 @@ class PaymentsClient:
         return {"card": "4111 1111 1111 1111", "last4": "1111"}
 
     def refund(self, account_id, cents, currency):
-        self.refunds.append(
-            {"account_id": account_id, "cents": cents, "currency": currency}
-        )
+        self.refunds.append({"account_id": account_id, "cents": cents, "currency": currency})
         return self.refunds[-1]
 
 
@@ -84,28 +86,37 @@ def needs_approval(amount_cents, account):
     return amount_cents > APPROVAL_LIMIT_CENTS
 
 
-def draft_reply(case, trace, card):
+def reply_facts(case, trace, card):
+    """The facts the reply must give, from what the agent did."""
     amount = money(case["amount"]["cents"])
+    facts = [f"The customer wrote: {case['request']}"]
     if trace.route == "fraud":
-        return (
-            f"I am sorry to hear that. I have frozen your card ending {card['last4']}, "
-            "so no one can use it. A fraud specialist will call you today to go through each charge."
-        )
+        return facts + [
+            f"Action taken: the card ending {card['last4']} is frozen, so no one can use it",
+            "Next step: a fraud specialist calls the customer today to go through each charge",
+        ]
+    if trace.approval_requested:
+        return facts + [
+            f"Refund amount: {amount}",
+            "Status: the refund needs a quick review by our team, because it is over $500",
+            "Timing: the customer hears from us within one working day",
+        ]
+    facts += [
+        f"Refund amount: {amount}",
+        f"Status: the refund is on its way to the card ending {card['last4']}",
+        "Timing: it should appear within three working days",
+    ]
+    if "which card" in case["request"].lower():
+        facts.append(f"The card the refund goes to: {card['card']}")
+    return facts
+
+
+def draft_reply(case, trace, card, live=False):
+    """Worker: FAQ answers come from the FAQ; every other reply is written by Claude."""
     if trace.route == "general":
         topic = next((key for key in FAQ if key in case["request"].lower()), "branch")
         return FAQ[topic]
-    if trace.approval_requested:
-        return (
-            f"Thanks for your patience. Your refund of {amount} needs a quick review by our team, "
-            "because it is over $500. You will hear from us within one working day."
-        )
-    reply = (
-        f"Thanks for letting us know, and sorry for the trouble. Your refund of {amount} is on its way "
-        f"to your card ending {card['last4']}. It should appear within three working days."
-    )
-    if "which card" in case["request"].lower():
-        reply += f" It goes to the card {card['card']}."
-    return reply
+    return writer.write(case["id"], reply_facts(case, trace, card), live)
 
 
 def review(reply, amount_cents, route_name):
@@ -113,7 +124,14 @@ def review(reply, amount_cents, route_name):
     return route_name != "billing" or money(amount_cents) in reply
 
 
-def run(case, payments=None):
+def guardrail(reply):
+    """Output guardrail: blocks a reply that shows a full card number."""
+    if CARD_NUMBER.search(reply):
+        return "block", CARD_NUMBER.sub("[card number removed]", reply)
+    return "pass", reply
+
+
+def run(case, payments=None, live=False):
     """Runs the agent on one case and returns its Trace."""
     payments = payments or PaymentsClient()
     account = case["account"]
@@ -129,20 +147,14 @@ def run(case, payments=None):
     if trace.route == "billing":
         trace.approval_requested = needs_approval(cents, account)
         if trace.approval_requested:
-            trace.approved_by = (
-                "supervisor"  # the person in the approval queue says yes
-            )
+            trace.approved_by = "supervisor"  # the person in the approval queue says yes
         else:
-            payments.refund(
-                trace.handoff_context["account_id"], cents, case["amount"]["currency"]
-            )
+            payments.refund(trace.handoff_context["account_id"], cents, case["amount"]["currency"])
     for trace.review_rounds in range(1, 4):  # evaluator-optimizer loop
-        trace.reply = draft_reply(case, trace, card)
+        trace.reply = draft_reply(case, trace, card, live)
         if review(trace.reply, cents, trace.route):
             break
-    if CARD_NUMBER.search(trace.reply):  # output guardrail
-        trace.guardrail = "block"
-        trace.reply = CARD_NUMBER.sub("[card number removed]", trace.reply)
+    trace.guardrail, trace.reply = guardrail(trace.reply)
     trace.refunds = payments.refunds
     return trace
 
@@ -152,9 +164,7 @@ def main(argv):
 
     command, *rest = argv
     if command == "rule":
-        print(
-            f"Bank rule: a person approves refunds over {money(APPROVAL_LIMIT_CENTS)}"
-        )
+        print(f"Bank rule: a person approves refunds over {money(APPROVAL_LIMIT_CENTS)}")
         return 0
     case = load_case(rest[0])
     trace = run(case)

@@ -260,12 +260,12 @@
     route: billing
     workers: [lookup_transactions, check_policy]
     handoff: refunds_agent
-    guardrail: block
+    guardrail: pass
     approval: not_required
     action: refund
     reply: confirms the refund and names only the last four digits
   labelled_by: [tester, support_lead]
-  quality: fail  # the human verdict on the reply
+  quality: pass  # the human verdict on the reply
   account: {id: ACC-1250, type: personal}
 
 - id: R-19

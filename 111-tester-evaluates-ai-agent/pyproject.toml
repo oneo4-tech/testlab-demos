@@ -3,7 +3,7 @@ name = "tester-evaluates-ai-agent"
 version = "0.1.0"
 description = "Demo: how a tester evaluates an AI agent, not just with an LLM judge"
 requires-python = ">=3.11"
-dependencies = ["pyyaml>=6", "anthropic>=1"]
+dependencies = ["pyyaml>=6"]
 
 [dependency-groups]
 dev = ["pytest>=8"]
