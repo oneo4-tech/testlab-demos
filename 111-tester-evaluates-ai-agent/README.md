@@ -79,7 +79,7 @@ The `ai-kit/` folder (https://github.com/oneo4-tech/testlab-demos/tree/main/111-
 
 ## Video
 
-- Video: not published yet
+- Video: https://www.youtube.com/watch?v=m28H8FovLNY
 - Channel: [OneO4TestLab](https://www.youtube.com/@OneO4TestLab)
 - This folder: https://github.com/oneo4-tech/testlab-demos/tree/main/111-tester-evaluates-ai-agent
 
